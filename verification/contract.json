@@ -1,0 +1,8 @@
+{
+  "scope": "32 项大小写不敏感的单值 HTTP 头集合，拒绝非法字段名与控制字符，不合并多值头。",
+  "domain": "枚举 ASCII 字节写入头值，失败保留旧值。",
+  "mutant": [
+    "    for c in v { if (c < 32 && c != 9) || c == 127 { return false; } }",
+    "    for c in v { if (c < 32 && c != 8) || c == 127 { return false; } }"
+  ]
+}
