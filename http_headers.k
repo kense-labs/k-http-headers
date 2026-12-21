@@ -4,7 +4,7 @@ import std;
 
 struct Header { name: u8[..63] = "", value: u8[..511] = "" }
 struct Headers { items: Header[32] = [Header { .. }; 32], n: i64 = 0 }
-fn lower(c: u8) -> u8 { return if c >= 'A' && c <= 'Z' { c + 32 } else { c }; }
+inline fn lower(c: u8) -> u8 { return if c >= 'A' && c <= 'Z' { c + 32 } else { c }; }
 fn lookup(h: Headers&, name: const u8[:]) -> i64 {
     for i in h.n { if h.items[i].name.len != name.len { continue; }
         var match_name = true; for j in name.len { if lower(name[j]) != lower(h.items[i].name[j]) { match_name = false; } }
